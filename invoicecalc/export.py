@@ -8,6 +8,14 @@ from pathlib import Path
 
 from .models import Invoice, LineItem
 
+try: 
+  from itertools import batched
+except ImportError: #python 3.11
+  def batched(iterable, n):
+    it = iter(iterable)
+    while chunk := tuple(itertools.islice(it,n)):
+      yield chunk
+      
 SUMMARY_FIELDS = ["number", "customer", "province", "units",
                   "subtotal", "discounted", "tax", "total"]
 
@@ -37,7 +45,7 @@ def write_batches(invoices: list[Invoice], out_dir: Path, batch_size: int = 10) 
     """Write summaries to numbered CSV files of at most batch_size invoices each."""
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
-    for i, batch in enumerate(itertools.batched(summary_rows(invoices), batch_size), start=1):
+    for i, batch in enumerate(batched(summary_rows(invoices), batch_size), start=1):
         path = out_dir / f"summary_{i:03}.csv"
         with open(path, "w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=SUMMARY_FIELDS)
