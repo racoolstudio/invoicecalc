@@ -8,6 +8,14 @@ from pathlib import Path
 
 from .models import Invoice, LineItem
 
+try: 
+  from itertools import batched
+except ImportError: #python 3.11
+  def batched(iterable, n):
+    it = iter(iterable)
+    while chunk := tuple(itertools.islice(it,n)):
+      yield chunk
+      
 SUMMARY_FIELDS = ["number", "customer", "province", "units",
                   "subtotal", "discounted", "tax", "total"]
 
