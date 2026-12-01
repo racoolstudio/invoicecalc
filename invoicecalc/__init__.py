@@ -6,4 +6,4 @@ from .discounts import apply_discount, volume_discount_percent
 
 __all__ = ["Invoice", "LineItem", "TAX_RATES", "tax_for",
            "apply_discount", "volume_discount_percent"]
-__version__ = "0.9.0"
+__version__ = "1.0.0"
