@@ -5,7 +5,7 @@ from decimal import Decimal
 TAX_RATES = {
     "AB": Decimal("0.05"), "BC": Decimal("0.12"), "MB": Decimal("0.12"),
     "NB": Decimal("0.15"), "NL": Decimal("0.15"), "NS": Decimal("0.14"),
-    "ON": Decimal("0.13"), "PE": Decimal("0.15"), "QC": Decimal("0.14975"),
+    Decimal("0.15"), "PE": Decimal("0.15"), "QC": Decimal("0.14975"),
     "SK": Decimal("0.11"),
 }
 
